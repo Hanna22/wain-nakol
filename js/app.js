@@ -241,7 +241,7 @@ async function flyIn(target, me, animations) {
   const insetY = Math.max(0, innerHeight / 2 - pane.getAttribute('height') * SCALE / 2);
   flood.hidden = false;
   animations.push(flood.animate(
-    [{ clipPath: `inset(${insetY}px ${insetX}px)`, opacity: 0 }, { opacity: 1, offset: 0.35 }, { clipPath: 'inset(0px 0px)', opacity: 1 }],
+    [{ clipPath: `inset(${insetY}px ${insetX}px round 42px)`, opacity: 0 }, { opacity: 1, offset: 0.35 }, { clipPath: 'inset(0px 0px round 0px)', opacity: 1 }],
     { duration: 420, easing: 'cubic-bezier(.6,0,.6,1)', fill: 'forwards' }));
   await me.wait(420);
 }
@@ -275,7 +275,7 @@ function showResult(how) {
   $('r-sides').replaceChildren(...o.sides.map(s => dishLine(s, 'li')));
   $('r-budget').textContent = budgetText(o);
   $('r-maps').href = mapsUrl(r);
-  $('dish').innerHTML = plate(o.hero.kind);
+  $('dish').innerHTML = plate(o.hero.kind, { veg: o.hero.veg });
   result.hidden = false;
   result.scrollTop = 0;
   app.inert = true;
