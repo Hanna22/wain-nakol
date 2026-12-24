@@ -1,0 +1,15 @@
+:root{
+  --dusk-top:#1d2348; --dusk-mid:#5a3f6e; --dusk-low:#e58a5c;
+  --stone:#ecdfc6; --stone-shade:#b9a58a; --ink:#241c2e;
+  --lamp:#ffc45e; --tatreez:#b4232f;
+}
+.sky{background:linear-gradient(180deg,var(--dusk-top) 0%,var(--dusk-mid) 26%,var(--dusk-low) 46%,#3a2a48 47%)}
+.city{display:block}
+.hercules{fill:#2f2547}
+.wall{fill:color-mix(in oklab,color-mix(in oklab,#7d5f7c,#33294d calc(var(--depth)*100%)),#d9a98a calc(var(--tone)*16%))}
+.roof{fill:rgb(255 214 170/.28)} .tank{fill:#2a2140}
+.win{fill:rgb(24 18 42/.55)} .win-lit{fill:rgb(255 196 94/.22)}
+.glow{fill:url(#lamp);opacity:.6;transition:opacity .35s} .pane{fill:var(--lamp);transition:fill .35s,opacity .35s}
+.spot.off .glow{opacity:0} .spot.off .pane{fill:#1b1530;opacity:.75}
+.spot.hop .glow{opacity:1;transform:scale(1.7);transform-box:fill-box;transform-origin:center} .spot.hop .pane{fill:#fff6dc}
+.city.spinning .spot:not(.hop) .pane{opacity:.45} .city.spinning .spot:not(.hop) .glow{opacity:.12}
